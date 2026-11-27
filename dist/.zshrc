@@ -1,3 +1,6 @@
+# for profiling startup
+#zmodload zsh/zprof
+
 setopt EXTENDED_HISTORY
 setopt HIST_IGNORE_DUPS
 setopt HIST_REDUCE_BLANKS
@@ -63,3 +66,6 @@ fi
 if [ -f /opt/homebrew/bin/mise ]; then
   eval "$(/opt/homebrew/bin/mise activate zsh)"
 fi
+
+# for profiling startup
+#zprof
