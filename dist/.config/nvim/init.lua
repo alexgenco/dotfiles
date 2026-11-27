@@ -197,6 +197,15 @@ vim.api.nvim_create_autocmd('FileType', {
   end
 })
 
+-- don't wrap long lines in quickfix
+vim.api.nvim_create_autocmd('FileType', {
+  group = augroup,
+  pattern = {'qf'},
+  callback = function()
+    vim.opt_local.wrap = false
+  end
+})
+
 -- configure lsp on attach
 vim.api.nvim_create_autocmd('LspAttach', {
   group = augroup,
@@ -229,6 +238,23 @@ vim.api.nvim_create_autocmd('LspAttach', {
 -- Colorscheme
 --
 vim.opt.background = 'dark'
+
+-- patch the `quiet` theme to add gitcommit +/- highlighting
+vim.api.nvim_create_autocmd('ColorScheme', {
+  pattern = 'quiet',
+  callback = function()
+    local sources = {
+      Added = 'DiffAdd',
+      Removed = 'DiffDelete',
+      Changed = 'DiffChange',
+    }
+    for group, source in pairs(sources) do
+      local hl = vim.api.nvim_get_hl(0, { name = source, link = false })
+      vim.api.nvim_set_hl(0, group, { fg = hl.fg, ctermfg = hl.ctermfg })
+    end
+  end,
+})
+
 vim.cmd.colorscheme('quiet')
 
 
